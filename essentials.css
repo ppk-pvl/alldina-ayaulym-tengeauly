@@ -1,0 +1,592 @@
+.village-screen-reader {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+.village-form {
+  display: grid;
+  gap: 0.9rem;
+}
+
+.village-form p,
+.village-form output {
+  margin: 0;
+}
+
+.village-form [hidden],
+.village-shop [hidden] {
+  display: none;
+}
+
+.village-product-grid,
+.village-goal-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 0.65rem;
+  margin-top: 1rem;
+}
+
+.village-product,
+.village-goal.option {
+  display: grid;
+  justify-items: center;
+  align-content: start;
+  gap: 0.35rem;
+  padding: 0.85rem 0.45rem;
+  text-align: center;
+}
+
+.village-product {
+  position: relative;
+  border: 1px solid #e1ebe5;
+  border-radius: 0.9rem;
+  background: #f7faf8;
+}
+
+.village-product h3,
+.village-product strong {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.village-product-icon,
+.village-goal > span {
+  font-size: 1.65rem;
+  line-height: 1.2;
+}
+
+.village-product .btn {
+  margin-top: 0.15rem;
+}
+
+.village-product-count {
+  color: #496057;
+  font-size: 0.8125rem;
+}
+
+.village-amount-chip {
+  display: table;
+  margin-block: 0.6rem 1rem;
+  padding: 0.45rem 0.7rem;
+  border-radius: 0.65rem;
+  background: #fff0cc;
+  color: #69431a;
+  font-size: 0.9rem;
+}
+
+.village-amount-chip strong {
+  margin-inline-start: 0.3rem;
+}
+
+.village-cart-list {
+  display: grid;
+  gap: 0;
+  margin: 0 0 1rem;
+  padding: 0;
+  list-style: none;
+}
+
+.village-cart-list li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.55rem;
+  padding-block: 0.25rem;
+  border-bottom: 1px solid #e5ebe5;
+  font-size: 0.9rem;
+}
+
+.village-remove {
+  min-width: 2rem;
+  min-height: 2rem;
+  border: 1px solid #dbe7de;
+  border-radius: 0.45rem;
+  background: #fff;
+  color: #234a3a;
+  font: inherit;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.village-remove:hover {
+  background: #eaf5ef;
+}
+
+.village-offer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.7rem 1.35rem;
+  margin-block: 0.8rem 1.2rem;
+  padding: 1rem;
+  border-radius: 0.9rem;
+  background: #fff5dc;
+}
+
+.village-offer-icon {
+  font-size: 2rem;
+}
+
+.village-offer div > span,
+.village-offer strong {
+  display: block;
+}
+
+.village-offer strong {
+  color: #51331d;
+  font-size: 1.2rem;
+}
+
+.village-steps {
+  display: grid;
+  gap: 0.65rem;
+  margin-block: 0.8rem 1rem;
+  padding-inline-start: 1.25rem;
+}
+
+.village-workshop {
+  display: grid;
+  gap: 0.55rem;
+  margin-block: 0.8rem;
+  padding: 0.75rem;
+  border: 1px solid #dce9de;
+  border-radius: 0.8rem;
+  background: #f0f7ed;
+}
+
+.village-workshop h3,
+.village-workshop p {
+  margin: 0;
+}
+
+.village-workshop h3 {
+  font-size: 1rem;
+}
+
+.village-workshop p {
+  font-size: 0.9rem;
+}
+
+.village-choice-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+}
+
+.village-choice-list .btn[aria-pressed="true"] {
+  border-color: #538b6d;
+  background: #dceee1;
+  color: #285444;
+}
+
+.village-choice-list .btn[data-finished="true"]::after {
+  content: "✓";
+  color: #285444;
+}
+
+.village-workshop-detail:not([hidden]) {
+  display: grid;
+  gap: 0.55rem;
+  justify-items: start;
+  padding-top: 0.15rem;
+}
+
+.village-mission-list {
+  display: grid;
+  width: min(100%, 25rem);
+  gap: 0.32rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.9rem;
+}
+
+.village-mission-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 0.55rem;
+  padding: 0.28rem 0.48rem;
+  border-radius: 0.42rem;
+  background: #fffefa;
+}
+
+.village-mission-list [data-fulfilled="true"] {
+  background: #dceee1;
+  color: #285444;
+}
+
+.village-price-parts {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.3rem;
+}
+
+.village-price-parts[data-parts="10"] {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+
+.village-price-parts button {
+  min-width: 0;
+  min-height: 2.35rem;
+  padding: 0.2rem 0;
+  border: 1px solid #cedfcf;
+  border-radius: 0.43rem;
+  background: #fffefa;
+  color: #285444;
+  font: 700 0.82rem var(--sans, sans-serif);
+  cursor: pointer;
+}
+
+.village-price-parts button:hover {
+  border-color: #538b6d;
+}
+
+.village-price-parts button[aria-pressed="true"] {
+  border-color: #387554;
+  background: #286344;
+  color: #fff;
+}
+
+.village-price-result {
+  padding: 0.4rem 0.55rem;
+  border-radius: 0.45rem;
+  background: #fffefa;
+  color: #344d41;
+  font-weight: 650;
+}
+
+.village-price-result[data-match="true"] {
+  background: #dceee1;
+  color: #245238;
+}
+
+.village-forecast-range {
+  --allocation-color: #248468;
+  padding-block: 0.2rem;
+}
+
+.village-allocations {
+  display: grid;
+  gap: 0.7rem;
+}
+
+.village-allocation > div {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 0.7rem;
+  font-size: 0.9rem;
+  font-weight: 650;
+}
+
+.village-allocation output {
+  color: #385147;
+}
+
+.village-allocation input[type="range"] {
+  display: block;
+  width: 100%;
+  margin: 0.3rem 0 0;
+  accent-color: var(--allocation-color);
+  cursor: pointer;
+}
+
+.village-budget-bar {
+  display: flex;
+  overflow: hidden;
+  min-height: 0.65rem;
+  margin-top: 0.3rem;
+  border-radius: 1rem;
+  background: #e5ede7;
+}
+
+.village-budget-bar span {
+  flex: 0 0 auto;
+}
+
+.village-budget-totals {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.25rem 0.75rem;
+  font-size: 0.9rem;
+}
+
+.village-budget-totals [data-over="true"] {
+  color: #9b3535;
+  font-weight: 650;
+}
+
+.village-budget-key {
+  display: grid;
+  gap: 0.6rem;
+  margin: 1.1rem 0 0;
+  padding-top: 1rem;
+  border-top: 1px solid #e1ebe5;
+  font-size: 0.9rem;
+}
+
+.village-budget-key dt {
+  font-weight: 700;
+}
+
+.village-budget-key dd {
+  margin: 0.15rem 0 0;
+}
+
+.village-goal-grid {
+  margin-bottom: 1rem;
+}
+
+.village-goal.option[aria-pressed="true"] {
+  border-color: #49a07b;
+  background: #e7f5ec;
+  color: #144731;
+}
+
+.village-goal strong {
+  font-size: 0.875rem;
+}
+
+.village-goal small {
+  font-size: 0.8125rem;
+}
+
+.village-savings-values {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(7rem, 100%), 1fr));
+  gap: 0.6rem;
+  margin-block: 1rem 0.6rem;
+}
+
+.village-savings-values dt {
+  font-size: 0.9rem;
+}
+
+.village-savings-values dd {
+  margin: 0.15rem 0 0;
+  font-size: 1.25rem;
+  font-weight: 750;
+}
+
+.village-savings-progress {
+  width: 100%;
+  height: 0.7rem;
+  accent-color: #248468;
+}
+
+.village-play.activity-card {
+  margin-block: 0 1rem;
+  padding: 0;
+  border-color: #d4e3d0;
+  background: linear-gradient(128deg, #eff7eb, #fff8e7);
+}
+
+.village-play summary {
+  min-height: 2.75rem;
+  padding: 0.7rem clamp(0.8rem, 3vw, 1.2rem);
+  color: #285038;
+  font-weight: 750;
+  cursor: pointer;
+  border-radius: inherit;
+}
+
+.village-play summary:hover,
+.village-play[open] summary {
+  background: #dcebd780;
+}
+
+.village-play summary span {
+  margin-inline: 0.25rem 0.15rem;
+}
+
+.village-play-content {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.85rem clamp(0.8rem, 3vw, 1.2rem) 1rem;
+}
+
+.village-play-content p,
+.village-play-content h3 {
+  margin: 0;
+}
+
+.village-play-content > .btn {
+  justify-self: start;
+}
+
+.village-play-card,
+.village-play-trip fieldset {
+  min-width: 0;
+  border: 1px solid #d7e6d5;
+  border-radius: 0.78rem;
+  background: #fffdf7;
+}
+
+.village-play-card {
+  display: grid;
+  gap: 0.65rem;
+  padding: 0.7rem;
+}
+
+.village-play-card > .btn {
+  justify-self: start;
+}
+
+.village-play-card h3 {
+  font-size: 1.03rem;
+}
+
+.village-play-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(8rem, 100%), 1fr));
+  gap: 0.45rem;
+  margin: 0;
+}
+
+.village-play-stats > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.48rem 0.55rem;
+  border-radius: 0.58rem;
+  background: #e9f2e6;
+}
+
+.village-play-stats dt,
+.village-play-receipt {
+  font-size: 0.875rem;
+}
+
+.village-play-stats dd {
+  margin: 0;
+  color: #234e36;
+  font-weight: 750;
+}
+
+.village-play-stats dd[data-match="false"] {
+  color: #873e30;
+}
+
+.village-play-money,
+.village-play-offers,
+.village-play-trip {
+  display: grid;
+  gap: 0.45rem;
+}
+
+.village-play-money {
+  grid-template-columns: repeat(auto-fit, minmax(min(4.25rem, 100%), 1fr));
+}
+
+.village-play-money button {
+  min-height: 2.75rem;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid #d8b36b;
+  border-radius: 0.62rem;
+  background: #fff0cb;
+  color: #684818;
+  font: inherit;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+.village-play-money button:enabled:hover {
+  background: #ffe2a3;
+}
+
+.village-play-money button:disabled {
+  opacity: 0.6;
+  cursor: default;
+}
+
+.village-play-offers,
+.village-play-trip {
+  grid-template-columns: repeat(auto-fit, minmax(min(12rem, 100%), 1fr));
+}
+
+.village-play-offers .option {
+  display: grid;
+  align-content: center;
+  gap: 0.1rem;
+  min-height: 3.2rem;
+}
+
+.village-play-offers .option[data-match="true"] {
+  border-color: #44865b;
+  background: #dcedd9;
+  opacity: 1;
+}
+
+.village-play-trip fieldset {
+  margin: 0;
+  padding: 0.35rem 0.5rem 0.5rem;
+}
+
+.village-play-trip legend {
+  padding-inline: 0.2rem;
+  font-weight: 750;
+}
+
+.village-play-radio {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 2.75rem;
+  padding: 0.2rem 0.35rem;
+  border-radius: 0.5rem;
+  cursor: pointer;
+}
+
+.village-play-radio:has(input:checked) {
+  background: #e9f2e6;
+}
+
+.village-play-radio input {
+  margin: 0;
+  accent-color: #27633f;
+}
+
+.village-play-radio span {
+  display: flex;
+  flex: 1 1 auto;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.1rem 0.45rem;
+}
+
+.village-play-timeline {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(4.3rem, 100%), 1fr));
+  gap: 0.35rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.village-play-timeline li {
+  padding: 0.32rem;
+  border: 1px solid #e2e9dd;
+  border-radius: 0.45rem;
+  background: #fffdf7;
+  font-size: 0.875rem;
+  text-align: center;
+}
+
+.village-play-timeline [data-state="current"] {
+  border-color: #6b966a;
+  background: #e7f1e4;
+  font-weight: 750;
+}
+
+.village-play-timeline [data-state="done"] {
+  background: #d9ebd8;
+  color: #234e36;
+}
+
+.village-play .btn.small {
+  min-height: 2.75rem;
+}

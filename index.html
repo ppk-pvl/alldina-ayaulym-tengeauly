@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="kk">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f5f7ef">
+  <meta name="description" content="2–4-сынып оқушыларына арналған қазақ тіліндегі қаржылық сауаттылық ауылы. Картада 12 интерактивті тапсырма бар.">
+  <title>Теңге ауылы · Қаржылық сауаттылық</title>
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./essentials.css">
+  <link rel="stylesheet" href="./classroom.css">
+  <script src="./essentials.js" defer></script>
+  <script src="./classroom.js" defer></script>
+  <script src="./extras.js" defer></script>
+  <script src="./workshop.js" defer></script>
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Мазмұнға өту</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#home" class="brand" aria-label="Теңге ауылы, басты бет">
+        <span class="brand-mark" aria-hidden="true">₸</span>
+        <span>Теңге <strong>ауылы</strong></span>
+      </a>
+      <nav class="main-nav" aria-label="Негізгі мәзір">
+        <a href="#home">Басты бет</a>
+        <a href="#map">Ауыл картасы</a>
+        <a href="#progress">Менің нәтижем</a>
+        <a href="#about" class="about-link">Сайт туралы</a>
+      </nav>
+      <div class="header-score" aria-label="Жиналған ұпай мен теңге">
+        <span class="score-pill"><span class="score-star" aria-hidden="true">✦</span><strong id="xp">0</strong> XP</span>
+        <span class="score-pill score-coins"><span class="score-coin" aria-hidden="true">₸</span><strong id="coins">0</strong><span aria-label="теңге">₸</span></span>
+      </div>
+    </div>
+  </header>
+  <main id="main" class="wrap site-main" tabindex="-1">
+    <noscript><p class="activity-card">Тапсырмаларды ашу үшін браузерде JavaScript қосыңыз.</p></noscript>
+    <div id="view"></div>
+  </main>
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#home" class="brand"><span class="brand-mark" aria-hidden="true">₸</span><span>Теңге <strong>ауылы</strong></span></a>
+      <p>2–4-сыныптарға арналған қаржылық сауаттылық алаңы</p>
+      <a href="#about" class="footer-about">Сайт туралы</a>
+    </div>
+  </footer>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
